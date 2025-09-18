@@ -47,18 +47,11 @@
             int count = 0;
             while (curr != null)
             {
-                if (curr.Next == null)
-                {
-                    Console.Write(curr.Value);
-                }
-                else
-                {
-                    Console.Write($"{curr.Value} => ");
-                }
+                Console.Write(curr.Value + (curr.Next != null ? " => " : ""));
                 curr = curr.Next;
                 count++;
             }
-            if(count > 0)
+            if (count > 0)
             {
                 Console.WriteLine();
             }
