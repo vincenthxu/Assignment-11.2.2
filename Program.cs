@@ -19,7 +19,7 @@
                 Node<int>? head = CreateLinkedList(testCase);
                 PrintLinkedList(head);
 
-                head = ReverseLinkedList(head);
+                head = ReverseLinkedListTwo(head);
                 PrintLinkedList(head);
 
                 Console.WriteLine();
@@ -57,7 +57,7 @@
             }
             Console.WriteLine($"{count} element{(count != 1 ? "s" : "")} printed.");
         }
-        static Node<int>? ReverseLinkedList(Node<int>? head)
+        static Node<int>? ReverseLinkedListOne(Node<int>? head)
         {
             Stack<int> stack = new();
 
@@ -79,6 +79,21 @@
             //}
 
             //return reversed;
+        }
+        static Node<int>? ReverseLinkedListTwo(Node<int>? head)
+        {
+            Node<int>? curr = head;
+            Node<int>? prev = null;
+
+            while (curr != null)
+            {
+                Node<int>? next = curr.Next;
+                curr.Next = prev;
+                prev = curr;
+                curr = next;
+            }
+
+            return prev;
         }
     }
 }
